@@ -9,13 +9,13 @@
 | Release version | 1.0.0 |
 | Inventory updated | 2026-12-13 |
 | Source revision | v1.0.0 release source |
-| D2R build(s) audited | 3.4.95032 / Loader 1.4.1; functional development path live-validated; final Release smoke test pending |
+| D2R build(s) audited | 3.4.95032 / Loader 1.4.1; functional development path and final Release smoke test passed |
 | D2RLoader SDK / Plugin ABI | SDK 0.5.0 at 8d6bf3633554800f0f870d9ae84fc1935ce223a3 / ABI 5 |
 | Audit status | Complete |
 
 ## Scope and method
 
-Reviewed all source, configuration/build metadata and fifteen native spans in src/native_profile.hpp. Four discrete sites share one SDK Mutation Service transaction. The 39 Release regression groups cover configuration/RNG/native-level behavior, exact caller and scope gates, real-profile admission and transaction failures. Source-owned interception is completely inventoried; final Release smoke testing is tracked separately in TESTING.md. Temporary observation code and its CALL/relay have been removed from release source.
+Reviewed all source, configuration/build metadata and fifteen native spans in src/native_profile.hpp. Four discrete sites share one SDK Mutation Service transaction. The 39 Release regression groups cover configuration/RNG/native-level behavior, exact caller and scope gates, real-profile admission and transaction failures. Source-owned interception is completely inventoried; final Release smoke testing passed and is recorded in TESTING.md. Temporary observation code and its CALL/relay have been removed from release source.
 
 ## Hook sites
 

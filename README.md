@@ -1,6 +1,6 @@
 # Super Chest Randomizer
 
-A D2RLoader plugin by **MadMike** that gives offline super chests a configurable chance to roll each item's quality individually.
+Version **1.0.0**. A D2RLoader plugin by **MadMike** that gives offline super chests a configurable chance to roll each item's quality individually.
 
 ## Loot styles
 
@@ -18,7 +18,7 @@ The style choice uses Windows `BCryptGenRandom`, with unbiased sampling and nati
 ## Requirements
 
 - Windows x64 and **D2RLoader 1.4.1-beta**, **PluginSDK 0.5.0 / Plugin ABI 5**.
-- Audited and development-tested with D2R **3.4.95032**. Other builds must satisfy all native byte/layout checks; there is no explicit version-name gate.
+- Audited and tested with D2R **3.4.95032**. Other builds must satisfy all native byte/layout checks; there is no explicit version-name gate.
 - Offline play. Multiplayer and Wine/Proton/CrossOver are unverified.
 
 Unknown native bytes, layouts or required hook owners decline loading. Plugins changing the guarded chest/quality routines may conflict. Rack Randomizer remains independent. See [HOOK_INVENTORY.md](HOOK_INVENTORY.md) for audited targets and compatibility limits.

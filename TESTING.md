@@ -16,7 +16,7 @@ The final functional development candidate completed 63 offline LK openings, inc
 
 ## Final Release smoke test
 
-Status: pending user-run verification after removal of temporary observation.
+Status: **passed 2026-12-13**. The user confirmed a fresh D2RLoader restart, offline LK chest drops and leave/rejoin with the normal Release binary. The fresh log reports configured 50/50 styles and successful activation, with no temporary test messages, warnings or errors.
 
 The developer must not launch D2RLoader or the game. The user launches the testing mod through D2RLoader, verifies successful plugin activation and configured percentages, and opens known offline LK super chests over several games. Confirm individual mixtures still occur, ordinary chests/racks/monster drops behave normally, and leaving/rejoining is stable. No per-opening or per-item test messages should appear in the Release log.
 
