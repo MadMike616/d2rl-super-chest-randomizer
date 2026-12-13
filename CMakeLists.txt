@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.29)
+project(SuperChestRandomizer VERSION 1.0.0 LANGUAGES CXX RC)
+
+set(D2RL_SDK_ROOT "" CACHE PATH "Official D2RLoader PluginSDK 0.5.0 (8d6bf3633554800f0f870d9ae84fc1935ce223a3)")
+if(NOT EXISTS "${D2RL_SDK_ROOT}/include/D2RLPlugin/api.h")
+  message(FATAL_ERROR "Set D2RL_SDK_ROOT to the official D2RLoader PluginSDK 0.5.0 directory.")
+endif()
+file(READ "${D2RL_SDK_ROOT}/include/D2RLPlugin/version.h" sdk_version_header)
+if(NOT sdk_version_header MATCHES "D2RL_SDK_VERSION \"0\\.5\\.0\"")
+  message(FATAL_ERROR "This source documents PluginSDK 0.5.0 / ABI 5.")
+endif()
+
+option(SCR_BUILD_TESTS "Build native-double regression tests" OFF)
+
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/config/super-chest-randomizer.toml" SCR_DEFAULT_TOML)
+configure_file(src/default_config.hpp.in "${CMAKE_CURRENT_BINARY_DIR}/generated/default_config.hpp" @ONLY)
+set(SCR_INCLUDE_DIRS "${D2RL_SDK_ROOT}/include" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tomlplusplus/include"
+  "${CMAKE_CURRENT_BINARY_DIR}/generated")
+
+add_library(super_chest_randomizer SHARED src/plugin.cpp src/plugin.rc)
+target_include_directories(super_chest_randomizer PRIVATE ${SCR_INCLUDE_DIRS})
+target_compile_features(super_chest_randomizer PRIVATE cxx_std_20)
+target_compile_definitions(super_chest_randomizer PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_options(super_chest_randomizer PRIVATE /W4 /WX /permissive- /EHsc /utf-8)
+target_link_libraries(super_chest_randomizer PRIVATE bcrypt)
+target_link_options(super_chest_randomizer PRIVATE /INCREMENTAL:NO /Brepro)
+set_target_properties(super_chest_randomizer PROPERTIES OUTPUT_NAME "d2rl-super-chest-randomizer" PREFIX "")
+
+if(SCR_BUILD_TESTS)
+  enable_testing()
+  add_executable(super_chest_tests tests/test_plugin.cpp)
+  target_include_directories(super_chest_tests PRIVATE ${SCR_INCLUDE_DIRS})
+  target_compile_features(super_chest_tests PRIVATE cxx_std_20)
+  target_compile_definitions(super_chest_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+  target_compile_options(super_chest_tests PRIVATE /W4 /WX /permissive- /EHsc /utf-8)
+  target_link_libraries(super_chest_tests PRIVATE bcrypt)
+  add_test(NAME super_chest_tests COMMAND super_chest_tests)
+endif()

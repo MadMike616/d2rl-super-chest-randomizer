@@ -1,0 +1,10 @@
+# Percentages are whole numbers from 0 to 100 and must add up to 100.
+# Restart D2RLoader after changing them.
+# No game seeds or opening history are stored in this file.
+
+[loot_styles]
+native_percent = 50
+individual_percent = 50
+
+[iht]
+exclude = false

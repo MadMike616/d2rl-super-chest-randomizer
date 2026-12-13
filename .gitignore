@@ -1,0 +1,10 @@
+/build*/
+*.user
+*.suo
+__pycache__/
+*.dll
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.log

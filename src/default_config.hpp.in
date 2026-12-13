@@ -1,0 +1,3 @@
+#pragma once
+
+inline constexpr char SuperChestDefaultConfig[] = R"SCRCFG(@SCR_DEFAULT_TOML@)SCRCFG";
