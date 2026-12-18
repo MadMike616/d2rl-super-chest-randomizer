@@ -64,3 +64,7 @@ Default configuration is embedded from the source template; generated headers st
 The 39 regression groups execute production callbacks with native doubles. The test executable optionally accepts a reviewed host `.text` capture for synthetic-image admission and transaction-failure checks; captured native code is never executed. See [NATIVE_CONTRACT.md](NATIVE_CONTRACT.md) and [TESTING.md](TESTING.md). Public builds contain no per-opening/item diagnostic logging or diagnostic TC observer.
 
 If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
